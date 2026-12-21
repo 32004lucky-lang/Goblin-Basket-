@@ -14,11 +14,16 @@ export const realtimeService = import.meta.env.VITE_REALTIME_SERVICE || "http://
 export const riderService = import.meta.env.VITE_RIDER_SERVICE || "http://localhost:5005";
 export const adminService = import.meta.env.VITE_ADMIN_SERVICE || "http://localhost:5006";
 
-// Wake up all Render free-tier services on app load
+// Wake up Render free-tier services after initial render so they don't block critical requests
 const services = [authService, restaurantService, utilsService, realtimeService, riderService, adminService];
-services.forEach((url) => {
-  fetch(url, { method: "GET", mode: "cors" }).catch(() => {});
-});
+const warmUpServices = () => {
+  services.forEach((url) => {
+    fetch(url, { method: "GET", mode: "cors" }).catch(() => {});
+  });
+};
+if (typeof window !== "undefined") {
+  setTimeout(warmUpServices, 1500);
+}
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

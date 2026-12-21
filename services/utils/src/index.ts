@@ -9,6 +9,7 @@ import { connectRabbitMQ } from "./config/rabbitmq.js";
 dotenv.config();
 
 const app = express();
+app.disable("x-powered-by");
 
 app.use(cors());
 

@@ -46,6 +46,9 @@ const connectDB = async () => {
     await mongoose.connect(formattedUri, {
       dbName: process.env.DB_NAME || "Zomato_Clone",
       serverSelectionTimeoutMS: 5000,
+      socketTimeoutMS: 45000,
+      maxPoolSize: 10,
+      minPoolSize: 2,
       bufferCommands: false, // Prevents queries from hanging for 10s if DB is not connected
     });
 

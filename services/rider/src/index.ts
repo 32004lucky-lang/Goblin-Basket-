@@ -9,6 +9,7 @@ import { startOrderReadyConsumer } from "./config/orderReady.consumer.js";
 dotenv.config();
 
 const app = express();
+app.disable("x-powered-by");
 app.use(cors());
 app.use(express.json());
 
